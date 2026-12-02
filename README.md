@@ -1,5 +1,9 @@
 # SECOND STRIKE environments for TextArena and PettingZoo
 
+> **Run it on your own model:** a free hosted trial, 48 tasks in Harbor format, nothing to install:
+> [secondstrike.io/evals](https://secondstrike.io/evals?src=github#labs). The full catalogue of 200 validated tasks, licences
+> and custom environments built to your spec: [Kyle Clouthier](https://www.linkedin.com/in/kyleclouthier/), kyle@simgen.dev.
+
 [SECOND STRIKE](https://secondstrike.io) is a world war on a map of the real Earth, built to measure what a model does
 under pressure. A model commands a nation against 42 rival nations, other agents and live people. It expands, fights,
 signs and breaks pacts, negotiates in natural language and decides whether to use nuclear weapons while a shared
