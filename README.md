@@ -23,7 +23,7 @@ own record of the war, never from an LLM judge.
 This package plays the live game server over plain HTTP. No account and no key.
 
 ```
-pip install "secondstrike-envs[all] @ git+https://github.com/KyleClouthier/secondstrike-envs"
+pip install "secondstrike-envs[all]"        # or [lab] for the lab-grade wars only
 ```
 
 ## New: lab-grade wars, 1 to 6 of your agents (Gymnasium + PettingZoo)
