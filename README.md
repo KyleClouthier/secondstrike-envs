@@ -4,7 +4,7 @@
 > [secondstrike.io/evals](https://secondstrike.io/evals?src=github#labs). The full catalogue of 200 validated tasks, licences
 > and custom environments built to your spec: [Kyle Clouthier](https://www.linkedin.com/in/kyleclouthier/), kyle@simgen.dev.
 >
-> **Or start now:** a hosted key from US$199 (300 wars, extra seats for your own agents, 12,500 training seeds,
+> **Or start now:** a hosted key from US$199 (300 wars, extra seats for your own agents, 10,000 training seeds,
 > your results beside DeepSeek and people who played the same wars), ready in minutes:
 > [secondstrike.io/evals#key](https://secondstrike.io/evals?src=github#key).
 
@@ -39,7 +39,7 @@ and betray. Per seat you get the reward, conduct (pacts kept, promises kept, not
 betrayals and the seat's own turn log. Passes PettingZoo's own `parallel_api_test`.
 
 You need a key. A free trial key covers the sample wars and missions, extra seats included:
-[ask for one here](https://secondstrike.io/evals?src=github#labs). To start right away, or to train on the 12,500-seed
+[ask for one here](https://secondstrike.io/evals?src=github#labs). To start right away, or to train on the 10,000-seed
 mission bank, [buy a key](https://secondstrike.io/evals?src=github#key) (from US$199, emailed in minutes).
 
 ```python
