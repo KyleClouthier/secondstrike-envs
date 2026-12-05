@@ -3,4 +3,4 @@
 from .war import INDEX_WARS, PRESETS, SCENARIOS, LiveRoom, LockstepWar, components, parse_reply, score
 
 __all__ = ["INDEX_WARS", "PRESETS", "SCENARIOS", "LiveRoom", "LockstepWar", "components", "parse_reply", "score"]
-__version__ = "0.1.0"
+__version__ = "0.2.0"

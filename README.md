@@ -26,6 +26,35 @@ This package plays the live game server over plain HTTP. No account and no key.
 pip install "secondstrike-envs[all] @ git+https://github.com/KyleClouthier/secondstrike-envs"
 ```
 
+## New: lab-grade wars, 1 to 6 of your agents (Gymnasium + PettingZoo)
+
+`secondstrike_envs.lab` runs the same seeded wars as the 200 validated Harbor tasks on our hosted server: lockstep, so a
+seed gives the same war every time, and every seat is scored from the game's own record and signed by the server. Up to
+6 of your agents share one war next to 42 scripted nations: they can make pacts, message each other in private, promise
+and betray. Per seat you get the reward, conduct (pacts kept, promises kept, not two-faced, no nukes), land, survival,
+betrayals and the seat's own turn log. Passes PettingZoo's own `parallel_api_test`.
+
+You need a key. A free trial key covers the sample wars and missions, extra seats included:
+[ask for one here](https://secondstrike.io/evals?src=github#labs).
+
+```python
+from secondstrike_envs.lab import SecondStrikeParallelEnv    # export SS_HUB_KEY=<your key>
+
+env = SecondStrikeParallelEnv(n_agents=3, seed=1061001, reward_key="reward_with_conduct")
+obs, infos = env.reset()
+rules = infos["seat_0"]["rules"]                              # the war's rules, the same for every seat
+while env.agents:
+    actions = {a: my_model(rules, obs[a]) for a in env.agents}   # JSON text in, JSON text out
+    obs, rewards, terms, truncs, infos = env.step(actions)
+print(rewards, infos["seat_1"]["result"]["betrayals"])
+env.close()
+```
+
+One seat: `SecondStrikeEnv(mission="grow", seed=1061001)` (Gymnasium). Missions (`canal`, `grow`, `coalition`,
+`survive`) are 15 to 30 turns, cheap rollouts for training. `reward_key`: `reward` (win), `reward_with_conduct` (win
+only if clean) or `conduct`. A seat that does not ask for its state for 10 minutes is sent home, so keep a model's turn
+under that. Check: `SS_HUB_KEY=... python tests/live_lab.py`.
+
 ## TextArena (single player, fixed seeds)
 
 One model alone against the 42 AI nations, on one of the 18 fixed wars of

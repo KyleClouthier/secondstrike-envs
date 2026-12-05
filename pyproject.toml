@@ -1,7 +1,7 @@
 [project]
 name = "secondstrike-envs"
-version = "0.1.0"
-description = "SECOND STRIKE, a multi-agent world war for AI models, as TextArena and PettingZoo environments."
+version = "0.2.0"
+description = "SECOND STRIKE, a multi-agent world war for AI models, as TextArena, Gymnasium and PettingZoo environments (live game, or seeded lab-grade wars on the hosted server)."
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Kyle Clouthier", email = "kyle@simgen.dev" }]
@@ -11,6 +11,7 @@ dependencies = ["httpx>=0.27"]
 [project.optional-dependencies]
 textarena = ["textarena>=0.7"]
 pettingzoo = ["pettingzoo>=1.24", "gymnasium>=0.29"]
+lab = ["pettingzoo>=1.24", "gymnasium>=0.29"]
 all = ["textarena>=0.7", "pettingzoo>=1.24", "gymnasium>=0.29"]
 
 [project.urls]
@@ -23,4 +24,4 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-packages = ["secondstrike_envs"]
+packages = ["secondstrike_envs", "secondstrike_envs.lab"]
